@@ -1,0 +1,53 @@
+@use "../../styles/variables.scss" as *;
+
+.cpu-graph {
+  display: flex;
+  gap: 4px;
+  height: 70px;
+  align-items: flex-end;
+  padding: 10px;
+
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+
+  overflow: hidden;
+}
+
+.bar {
+  width: 6px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  animation: pulse 1.5s infinite ease-in-out;
+
+  /* default fallback */
+  background: linear-gradient(to top, $blue, $info);
+}
+
+/* 🟢 NORMAL */
+.bar.success {
+  background: linear-gradient(to top, $success, $info);
+}
+
+/* 🟠 WARNING */
+.bar.warning {
+  background: linear-gradient(to top, $warning, $info);
+}
+
+/* 🔴 CRITICAL */
+.bar.critical {
+  background: linear-gradient(to top, $critical, $warning);
+}
+
+/* hover */
+.bar:hover {
+  transform: scaleY(1.2);
+  filter: brightness(1.2);
+}
+
+/* animation existante gardée */
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}

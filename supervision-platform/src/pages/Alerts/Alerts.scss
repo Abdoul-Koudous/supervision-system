@@ -1,0 +1,160 @@
+@use "../../styles/variables.scss" as *;
+
+/* RÉSUMÉ */
+.alerts-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  padding: 14px 16px;
+  border-radius: $card-radius;
+  border: 1px solid $border;
+  background: $panel;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sc-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.sc-value { font-size: 26px; font-weight: 600; }
+.sc-sub   { font-size: 11px; color: $muted; }
+
+.sc-crit { .sc-label { color: $critical; } .sc-value { color: $critical; } }
+.sc-warn { .sc-label { color: $warning;  } .sc-value { color: $warning;  } }
+.sc-ok   { .sc-label { color: $success;  } .sc-value { color: $success;  } }
+
+/* FILTRES */
+.alerts-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: $panel2; color: $text; }
+
+  &.filter-active-all      { background: $panel2;                    color: $text;     border-color: $border;   }
+  &.filter-active-critical { background: rgba(239,68,68,0.15);       color: $critical; border-color: $critical; }
+  &.filter-active-warning  { background: rgba(245,158,11,0.15);      color: $warning;  border-color: $warning;  }
+  &.filter-active-ongoing  { background: rgba(239,68,68,0.15);       color: $critical; border-color: $critical; }
+  &.filter-active-ack      { background: rgba(245,158,11,0.15);      color: $warning;  border-color: $warning;  }
+  &.filter-active-resolved { background: rgba(34,197,94,0.15);       color: $success;  border-color: $success;  }
+}
+
+/* LISTE */
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alert-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: $card-radius;
+  border: 1px solid $border;
+  background: $panel;
+  transition: background 0.15s;
+
+  &:hover { background: $panel2; }
+}
+
+.alert-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+
+  &.icon-critical { background: rgba(239,68,68,0.15);  color: $critical; }
+  &.icon-warning  { background: rgba(245,158,11,0.15); color: $warning;  }
+  &.icon-info     { background: rgba(59,130,246,0.15); color: #60a5fa;   }
+}
+
+.alert-body  { display: flex; flex-direction: column; gap: 2px; }
+.alert-title { font-size: 13px; font-weight: 500; color: $text; }
+.alert-meta  { display: flex; gap: 6px; font-size: 11px; color: $muted; }
+
+.status-badge {
+  font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap;
+
+  &.status-ongoing  { background: rgba(239,68,68,0.15);  color: $critical; }
+  &.status-ack      { background: rgba(245,158,11,0.15); color: $warning;  }
+  &.status-resolved { background: rgba(34,197,94,0.15);  color: $success;  }
+}
+
+.action-btn {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: $transition;
+
+  &:hover { background: $panel2; color: $text; }
+}
+
+.action-placeholder { width: 80px; }
+
+.alert-empty {
+  text-align: center;
+  padding: 40px;
+  color: $muted;
+  font-size: 14px;
+}
+
+.device-filter-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: $card-radius;
+  color: #60a5fa;
+  font-size: 13px;
+  margin-bottom: 16px;
+
+  strong { color: $text; }
+}
+
+.clear-filter {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(59,130,246,0.3);
+  background: transparent;
+  color: #60a5fa;
+  cursor: pointer;
+  transition: $transition;
+  &:hover { background: rgba(59,130,246,0.15); }
+}

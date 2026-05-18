@@ -1,0 +1,108 @@
+@use "../../styles/variables.scss" as *;
+
+.top-devices-wrap {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.td-header {
+  margin-bottom: 12px;
+}
+
+.td-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+}
+
+.td-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.td-col {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 14px;
+}
+
+.td-col-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+
+  svg { font-size: 14px; }
+}
+
+.td-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+.td-rank {
+  font-size: 12px;
+  font-weight: 600;
+  width: 16px;
+  flex-shrink: 0;
+
+  &.rank-1 { color: $critical; }
+  &.rank-2 { color: $warning;  }
+  &.rank-3 { color: $success;  }
+}
+
+.td-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.td-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: $text;
+}
+
+.td-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.td-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+
+  &.bar-critical { background: $critical; }
+  &.bar-warning  { background: $warning;  }
+  &.bar-good     { background: $success;  }
+}
+
+.td-val {
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 500;
+
+  &.val-critical { color: $critical; }
+  &.val-warning  { color: $warning;  }
+  &.val-good     { color: $success;  }
+}

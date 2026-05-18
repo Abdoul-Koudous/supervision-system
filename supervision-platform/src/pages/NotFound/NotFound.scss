@@ -1,0 +1,58 @@
+@use "../../styles/variables.scss" as *;
+
+.notfound-page {
+  width: 100%; min-height: 100vh;
+  background: $bg;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 40px;
+  gap: 0;
+}
+
+.nf-code {
+  font-size: 120px; font-weight: 800;
+  color: rgba(59,130,246,0.12);
+  line-height: 1; letter-spacing: -4px;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.nf-icon { font-size: 48px; margin-bottom: 16px; }
+
+.nf-title {
+  font-size: 22px; font-weight: 700;
+  color: $text; margin-bottom: 10px;
+}
+
+.nf-sub {
+  font-size: 14px; color: $muted;
+  line-height: 1.7; max-width: 380px;
+  margin-bottom: 32px;
+}
+
+.nf-btns { display: flex; gap: 10px; }
+
+.nf-btn-primary {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 8px;
+  border: none; background: $blue; color: #fff;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: $transition;
+  &:hover { opacity: 0.9; }
+}
+
+.nf-btn-outline {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 8px;
+  border: 1px solid $border; background: transparent;
+  color: $muted; font-size: 13px; cursor: pointer;
+  transition: $transition;
+  &:hover { background: $panel; color: $text; }
+}
+
+.nf-hint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.15);
+  margin-top: 40px;
+}

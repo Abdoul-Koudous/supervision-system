@@ -1,0 +1,51 @@
+@use "../../styles/variables.scss" as *;
+
+.stat-card {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 18px;
+  border-left: 4px solid $border;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    background: $panel2;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  &--good {
+    border-left-color: $success;
+    .stat-card__value { color: $success; }
+  }
+
+  &--warning {
+    border-left-color: $warning;
+    .stat-card__value { color: $warning; }
+  }
+
+  &--critical {
+    border-left-color: $critical;
+    animation: pulse 1.5s infinite;
+    .stat-card__value { color: $critical; }
+  }
+}
+
+.stat-card__title {
+  font-size: 13px;
+  color: $muted;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.stat-card__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: $text;
+}
+
+@keyframes pulse {
+  0%   { opacity: 1;   }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1;   }
+}

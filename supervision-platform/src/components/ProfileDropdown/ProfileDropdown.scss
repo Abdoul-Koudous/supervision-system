@@ -1,0 +1,93 @@
+@use "../../styles/variables.scss" as *;
+
+.nav-profile { position: relative; }
+
+.nav-avatar-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent; border: none; cursor: pointer;
+  padding: 4px 6px; border-radius: 10px;
+  transition: $transition;
+  &:hover { background: $hover; }
+}
+
+.avatar {
+  border-radius: 9px;
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  border: 1px solid rgba(59,130,246,0.3);
+  overflow: hidden; flex-shrink: 0;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+  span { font-size: 13px; font-weight: 600; }
+}
+
+.avatar-info { text-align: left; }
+.avatar-name  { font-size: 12px; font-weight: 500; color: $text; }
+.avatar-email { font-size: 11px; color: $muted; }
+
+.chevron {
+  font-size: 14px; color: $muted;
+  transition: transform 0.2s ease;
+  &.chevron-open { transform: rotate(180deg); }
+}
+
+/* DROPDOWN */
+.dd-menu {
+  position: absolute;
+  top: calc(100% + 10px); right: 0;
+  width: 248px;
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  z-index: 200;
+  animation: ddFade 0.15s ease;
+}
+
+@keyframes ddFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dd-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid $border;
+}
+.dd-name  { font-size: 13px; font-weight: 600; color: $text; }
+.dd-email { font-size: 11px; color: $muted; margin-top: 1px; }
+.dd-role  {
+  display: inline-block;
+  font-size: 10px; font-weight: 500;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(59,130,246,0.15); color: #60a5fa;
+  margin-top: 4px;
+}
+
+.dd-section { padding: 6px; }
+.dd-sep { height: 1px; background: $border; }
+
+.dd-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 8px;
+  font-size: 13px; color: $muted;
+  cursor: pointer; transition: $transition;
+  border: none; background: transparent;
+  width: 100%; text-align: left;
+
+  &:hover { background: $hover; color: $text; }
+  &.dd-danger {
+    color: $critical;
+    &:hover { background: rgba(239,68,68,0.1); color: $critical; }
+  }
+}
+.dd-icon  { font-size: 15px; flex-shrink: 0; width: 18px; }
+.dd-label { flex: 1; }
+.dd-badge {
+  font-size: 10px; font-weight: 600;
+  padding: 2px 6px; border-radius: 999px;
+  background: rgba(239,68,68,0.15); color: $critical;
+}

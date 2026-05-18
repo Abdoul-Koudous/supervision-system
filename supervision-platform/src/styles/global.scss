@@ -1,0 +1,40 @@
+@use "./variables.scss" as *;
+
+/* Reset propre */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base app */
+body {
+  background: $bg;
+  color: $text;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.4;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbar (style dashboard pro) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $panel;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $panel2;
+  border-radius: 10px;
+
+  &:hover {
+    background: $hover;
+  }
+}

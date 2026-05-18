@@ -1,0 +1,139 @@
+@use "../../styles/variables.scss" as *;
+
+.dd-notfound {
+  text-align: center;
+  padding: 60px;
+  color: $muted;
+  font-size: 14px;
+}
+
+/* HEADER */
+.dd-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dd-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: $muted;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+  padding: 4px 0;
+  transition: $transition;
+  &:hover { color: $text; }
+}
+
+.dd-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dd-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+
+.dd-info { flex: 1; }
+.dd-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: 4px;
+}
+.dd-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: $muted;
+}
+.dd-lastseen { color: $success; }
+
+.dd-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  &.online  { background: rgba(34,197,94,0.15);  color: $success;  }
+  &.offline { background: rgba(239,68,68,0.15);  color: $critical; }
+}
+.dd-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dd-actions {
+  display: flex;
+  gap: 8px;
+}
+.dd-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  transition: $transition;
+  &:hover { background: $panel2; color: $text; }
+}
+
+/* ONGLETS */
+.dd-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid $border;
+  margin-bottom: 24px;
+}
+
+.dd-tab {
+  font-size: 13px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: $transition;
+  &:hover { color: $text; }
+  &.dd-tab-active {
+    color: $text;
+    border-bottom-color: $blue;
+    font-weight: 500;
+  }
+}
+
+.dd-wip {
+  text-align: center;
+  padding: 60px;
+  color: $muted;
+  font-size: 14px;
+}
+.dd-offline-banner {
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: $card-radius;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: $critical;
+  margin-bottom: 20px;
+}

@@ -1,0 +1,119 @@
+@use "../../styles/variables.scss" as *;
+
+/* ======================
+   STATUS COLORS
+====================== */
+
+.good {
+  color: $success;
+  font-weight: 600;
+}
+
+.warning {
+  color: $warning;
+  font-weight: 600;
+}
+
+.critical {
+  color: $critical;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+}
+
+/* ======================
+   STATUS BOX
+====================== */
+
+.status-box {
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+/* ======================
+   LOGS
+====================== */
+
+.log-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* SUCCESS */
+.log.success {
+  background: rgba(34, 197, 94, 0.1);
+  color: $success;
+  border-left: 3px solid $success;
+}
+
+/* WARNING */
+.log.warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: $warning;
+  border-left: 3px solid $warning;
+}
+
+/* CRITICAL */
+.log.critical {
+  background: rgba(239, 68, 68, 0.1);
+  color: $critical;
+  border-left: 3px solid $critical;
+  animation: blink 1.2s infinite;
+}
+
+/* ======================
+   ANIMATION ALERT
+====================== */
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.dashboard-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-section {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 16px;
+
+  h2 {
+    font-size: 13px;
+    color: $muted;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+}

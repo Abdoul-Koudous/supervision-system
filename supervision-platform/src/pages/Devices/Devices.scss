@@ -1,0 +1,167 @@
+@use "../../styles/variables.scss" as *;
+
+/* RÉSUMÉ */
+.devices-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ds-card {
+  padding: 14px 16px;
+  border-radius: $card-radius;
+  border: 1px solid $border;
+  background: $panel;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ds-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: $muted; }
+.ds-value { font-size: 24px; font-weight: 600; color: $text; }
+.ds-online   .ds-value { color: $success;  }
+.ds-offline  .ds-value { color: $critical; }
+.ds-critical .ds-value { color: $critical; }
+
+/* FILTRES */
+.devices-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.df-btn {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  transition: $transition;
+  &:hover   { background: $panel2; color: $text; }
+  &.df-active { background: $panel2; color: $text; border-color: $blue; }
+}
+
+/* GRILLE */
+.devices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.device-card {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 16px;
+  transition: background 0.15s;
+  &:hover { background: $panel2; }
+  &.is-offline { opacity: 0.6; }
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.d-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+  &.d-server { background: rgba(59,130,246,0.15);  color: #60a5fa; }
+  &.d-router { background: rgba(245,158,11,0.15);  color: $warning; }
+  &.d-switch { background: rgba(34,197,94,0.15);   color: $success; }
+  &.d-pc     { background: rgba(167,139,250,0.15); color: #a78bfa; }
+}
+
+.d-info   { flex: 1; }
+.d-name   { font-size: 14px; font-weight: 500; color: $text; }
+.d-ip     { font-size: 11px; color: $muted; font-family: monospace; }
+
+.d-badge {
+  font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 999px;
+  &.badge-online  { background: rgba(34,197,94,0.15);  color: $success;  }
+  &.badge-offline { background: rgba(239,68,68,0.15);  color: $critical; }
+}
+
+/* MÉTRIQUES */
+.card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.metric { display: flex; flex-direction: column; gap: 4px; }
+.m-label { font-size: 10px; color: $muted; text-transform: uppercase; letter-spacing: 0.04em; }
+.m-val   { font-size: 13px; font-weight: 500; }
+.m-crit  { color: $critical; }
+.m-warn  { color: $warning;  }
+.m-good  { color: $success;  }
+.m-muted { color: $muted; }
+
+.m-bar  { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.m-fill { height: 100%; border-radius: 2px; }
+.fill-crit { background: $critical; }
+.fill-warn { background: $warning;  }
+.fill-good { background: $success;  }
+
+/* ACTIONS */
+.card-actions {
+  display: flex;
+  gap: 6px;
+  border-top: 1px solid $border;
+  padding-top: 12px;
+}
+
+.ca-btn {
+  flex: 1;
+  font-size: 11px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: $transition;
+
+  &:hover:not(:disabled) { background: $panel2; color: $text; }
+  &:disabled { opacity: 0.3; cursor: not-allowed; }
+  &.ca-danger { border-color: $critical; color: $critical;
+    &:hover { background: rgba(239,68,68,0.1); } }
+}
+
+/* TOAST */
+.devices-toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: $panel2;
+  border: 1px solid $border;
+  color: $text;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ca-btn.ca-primary {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  border-color: rgba(59,130,246,0.3);
+  &:hover { background: rgba(59,130,246,0.25); }
+}

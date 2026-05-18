@@ -1,0 +1,147 @@
+@use "../../styles/variables.scss" as *;
+
+/* TOP BAR */
+.reports-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.reports-title { font-size: 16px; font-weight: 600; color: $text; }
+
+.gen-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: $blue;
+  color: #fff;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) { opacity: 0.9; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  &.gen-loading { background: $panel2; color: $muted; border: 1px solid $border; }
+}
+
+/* RÉSUMÉ */
+.reports-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.rs-card {
+  padding: 14px 16px;
+  border-radius: $card-radius;
+  border: 1px solid $border;
+  background: $panel;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rs-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: $muted; }
+.rs-value { font-size: 24px; font-weight: 600; color: $text; }
+.rs-sub   { font-size: 11px; color: $muted; }
+
+/* SECTION TITLE */
+.reports-section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+/* LISTE */
+.reports-list { display: flex; flex-direction: column; gap: 8px; }
+
+.report-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: $card-radius;
+  border: 1px solid $border;
+  background: $panel;
+  transition: background 0.15s;
+  &:hover { background: $panel2; }
+  &.is-generating { border-color: $warning; background: rgba(245,158,11,0.05); }
+}
+
+.r-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+  &.icon-done       { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  &.icon-generating { background: rgba(245,158,11,0.15); color: $warning; }
+}
+
+.r-body  { display: flex; flex-direction: column; gap: 3px; }
+.r-title { font-size: 13px; font-weight: 500; color: $text; }
+.r-meta  { display: flex; gap: 6px; font-size: 11px; color: $muted; }
+.r-size  { font-size: 11px; color: $muted; white-space: nowrap; align-self: center; }
+
+.r-actions { display: flex; gap: 6px; }
+.r-btn {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: $transition;
+  &:hover { background: $panel2; color: $text; }
+  &.r-primary {
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+    border-color: rgba(59,130,246,0.3);
+    &:hover { background: rgba(59,130,246,0.25); }
+  }
+}
+
+.badge-generating {
+  font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(245,158,11,0.15);
+  color: $warning;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* SPIN */
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* TOAST */
+.reports-toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: $panel2;
+  border: 1px solid $border;
+  color: $text;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

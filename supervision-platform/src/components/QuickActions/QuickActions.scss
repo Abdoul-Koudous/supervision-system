@@ -1,0 +1,70 @@
+@use "../../styles/variables.scss" as *;
+
+.quick-actions-wrap {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  padding: 16px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.qa-header { margin-bottom: 12px; }
+.qa-title { font-size: 14px; font-weight: 600; color: $text; }
+
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.qa-btn {
+  display: flex; flex-direction: column;
+  align-items: flex-start; gap: 10px;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid $border;
+  border-radius: $card-radius;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+
+  &:hover { background: rgba(255,255,255,0.04); }
+  &:active { transform: scale(0.98); }
+}
+
+.qa-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+
+  &.icon-red    { background: rgba(239,68,68,0.15);  color: $critical; }
+  &.icon-blue   { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  &.icon-purple { background: rgba(167,139,250,0.15);color: #a78bfa; }
+  &.icon-green  { background: rgba(34,197,94,0.15);  color: $success; }
+  &.icon-amber  { background: rgba(245,158,11,0.15); color: $warning; }
+}
+
+.qa-text { display: flex; flex-direction: column; gap: 2px; }
+.qa-label { font-size: 13px; font-weight: 500; color: $text; }
+.qa-desc  { font-size: 11px; color: $muted; }
+
+.qa-toast {
+  position: absolute;
+  bottom: -48px;
+  right: 0;
+  background: $panel;
+  border: 1px solid $border;
+  color: $text;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  animation: fadeIn 0.2s ease;
+  z-index: 10;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

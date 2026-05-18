@@ -1,0 +1,19 @@
+@use "../../../styles/variables.scss" as *;
+
+.offline-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: $card-radius;
+  margin-bottom: 20px;
+  color: $critical;
+
+  svg { font-size: 18px; flex-shrink: 0; }
+}
+
+.ob-content { display: flex; flex-direction: column; gap: 2px; }
+.ob-title   { font-size: 13px; font-weight: 600; color: $critical; }
+.ob-sub     { font-size: 12px; color: $muted; }
