@@ -10,7 +10,7 @@
   z-index: 999;
   animation: toastIn 0.25s ease;
   min-width: 260px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
 
   &--success {
     background: rgba(34,197,94,0.15);

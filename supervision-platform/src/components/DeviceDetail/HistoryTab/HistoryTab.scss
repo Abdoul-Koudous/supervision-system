@@ -13,26 +13,26 @@
 }
 
 .hist-kpi-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-.hist-kpi-label { font-size: 11px; color: $muted; text-transform: uppercase; letter-spacing: 0.05em; }
+.hist-kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .hist-kpi-value {
-  font-size: 22px; font-weight: 500; color: $text;
+  font-size: 22px; font-weight: 500; color: var(--text);
   &.crit { color: $critical; }
   &.warn { color: $warning;  }
   &.good { color: $success;  }
 }
-.hist-kpi-sub { font-size: 11px; color: $muted; }
+.hist-kpi-sub { font-size: 11px; color: var(--muted); }
 
 .hist-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 16px;
   display: flex;
@@ -41,10 +41,10 @@
 }
 .hist-card-title {
   font-size: 11px; font-weight: 500;
-  color: $muted;
+  color: var(--muted);
   text-transform: uppercase; letter-spacing: 0.05em;
 }
-.hist-card-desc { font-size: 12px; color: $muted; line-height: 1.6; }
+.hist-card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
 .hist-two-col {
   display: grid;
@@ -54,7 +54,7 @@
 
 .hist-insight {
   padding: 10px 12px;
-  font-size: 12px; color: $text; line-height: 1.6;
+  font-size: 12px; color: var(--text); line-height: 1.6;
   border-left: 3px solid transparent;
   &.crit { border-left-color: $critical; background: rgba(239,68,68,0.05);  }
   &.warn { border-left-color: $warning;  background: rgba(245,158,11,0.05); }
@@ -68,9 +68,9 @@
   gap: 12px; align-items: center;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   transition: background 0.15s;
-  &:hover { background: $panel2; }
+  &:hover { background: var(--panel2); }
 }
 .inc-dot {
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
@@ -79,8 +79,8 @@
   &.dot-info     { background: #60a5fa;   }
 }
 .inc-body  { display: flex; flex-direction: column; gap: 2px; }
-.inc-title { font-size: 13px; font-weight: 500; color: $text; }
-.inc-time  { font-size: 11px; color: $muted; }
+.inc-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.inc-time  { font-size: 11px; color: var(--muted); }
 .inc-badge {
   font-size: 11px; font-weight: 500;
   padding: 2px 8px; border-radius: 999px; white-space: nowrap;
@@ -96,4 +96,73 @@
   border-left: 3px solid transparent;
   display: flex; flex-direction: column; gap: 4px;
 }
-.rec-text { font-size: 12px; color: $muted; line-height: 1.5; }
+.rec-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+// ─── À AJOUTER à la fin de HistoryTab.scss ───
+
+// Disponibilité
+.avail-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.avail-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--panel2);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.avail-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.avail-value {
+  font-size: 18px; font-weight: 500; color: var(--text);
+  &.good { color: $success;  }
+  &.warn { color: $warning;  }
+  &.crit { color: $critical; }
+}
+
+// Barre de disponibilité 30j
+.avail-bars { display: flex; flex-direction: column; gap: 8px; }
+.avail-bars-label { font-size: 11px; color: var(--muted); }
+.avail-bars-row {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 28px;
+}
+.avail-bar {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  cursor: default;
+  transition: opacity 0.15s;
+  &:hover { opacity: 0.75; }
+  &.bar-good { background: $success;  }
+  &.bar-warn { background: $warning;  }
+  &.bar-crit { background: $critical; }
+}
+.avail-bars-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  align-items: center;
+
+  .bar-good-dot, .bar-warn-dot, .bar-crit-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .bar-good-dot { background: $success;  }
+  .bar-warn-dot { background: $warning;  }
+  .bar-crit-dot { background: $critical; }
+}
+
+// KPI grid extensible (5 colonnes si temp présente)
+.hist-kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { FiBell } from "react-icons/fi";
-import { alertsData } from "../../data/alertsData";
 import { deviceDetailData } from "../../data/deviceDetailData";
+import { getSettingsService } from "../../api/services/settingsService";
+import { getAlertsService } from "../../api/services/alertsService";
 import "./Navbar.scss";
 import ProfileDropdown from "../ProfileDropdown/ProfileDropdown";
 
@@ -14,24 +15,21 @@ const pageTitles = {
   "/remote":   "Télégestion",
   "/profile":  "Profil",
   "/settings": "Paramètres",
+  "/logs": "Logs",
 };
 
 function getTitle(pathname) {
-  // route exacte
   if (pageTitles[pathname]) return pageTitles[pathname];
-
-  // /devices/:id
   const deviceMatch = pathname.match(/^\/devices\/(\d+)$/);
   if (deviceMatch) {
     const id = parseInt(deviceMatch[1]);
     const device = deviceDetailData[id];
     return device ? device.name : "Équipement";
   }
-
   return "NET-CTRL";
 }
 
-function getBreadcrumb(pathname) {
+function getBreadcrumb(pathname, platformName, companyName) {
   const deviceMatch = pathname.match(/^\/devices\/(\d+)$/);
   if (deviceMatch) return "Équipements → Détail";
 
@@ -40,25 +38,49 @@ function getBreadcrumb(pathname) {
     "/devices":  "Supervision · Équipements",
     "/reports":  "Supervision · Rapports",
     "/remote":   "Supervision · Télégestion",
+    "/logs":   "Supervision · Logs",
     "/profile":  "Compte · Profil",
     "/settings": "Compte · Paramètres",
   };
 
-  return crumbs[pathname] || "NET-CTRL · Supervision réseau";
+  return crumbs[pathname] || `${platformName} · ${companyName}`;
 }
 
 export default function Navbar() {
-  const [time, setTime]  = useState(new Date());
-  const location         = useLocation();
-  const navigate         = useNavigate();
+  const [time, setTime]                 = useState(new Date());
+  const [platformName, setPlatform]     = useState("NET-CTRL");
+  const [companyName, setCompany]       = useState("Supervision réseau");
+  const [activeAlerts, setActiveAlerts] = useState(0);
+  const location                        = useLocation();
+  const navigate                        = useNavigate();
 
-  const activeAlerts = alertsData.filter(a => a.status !== "resolved").length;
-  const pageTitle    = getTitle(location.pathname);
-  const breadcrumb   = getBreadcrumb(location.pathname);
+  const pageTitle  = getTitle(location.pathname);
+  const breadcrumb = getBreadcrumb(location.pathname, platformName, companyName);
 
+  // ── Horloge ──────────────────────────────────────────────────────
   useEffect(() => {
     const interval = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(interval);
+  }, []);
+
+  // ── Settings (platform + company) ───────────────────────────────
+  useEffect(() => {
+    getSettingsService()
+      .then(({ data }) => {
+        if (data.platform_name) setPlatform(data.platform_name);
+        if (data.company_name)  setCompany(data.company_name);
+      })
+      .catch(() => {});
+  }, []);
+
+  // ── Alertes actives depuis l'API ─────────────────────────────────
+  useEffect(() => {
+    getAlertsService()
+      .then(({ data }) => {
+        const count = data.filter(a => a.status !== "resolved").length;
+        setActiveAlerts(count);
+      })
+      .catch(() => setActiveAlerts(0));
   }, []);
 
   const timeStr = time.toLocaleTimeString("fr-FR");

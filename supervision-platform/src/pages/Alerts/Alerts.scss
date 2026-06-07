@@ -11,8 +11,8 @@
 .summary-card {
   padding: 14px 16px;
   border-radius: $card-radius;
-  border: 1px solid $border;
-  background: $panel;
+  border: 1px solid var(--border);
+  background: var(--panel);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -25,7 +25,7 @@
   letter-spacing: 0.05em;
 }
 .sc-value { font-size: 26px; font-weight: 600; }
-.sc-sub   { font-size: 11px; color: $muted; }
+.sc-sub   { font-size: 11px; color: var(--muted); }
 
 .sc-crit { .sc-label { color: $critical; } .sc-value { color: $critical; } }
 .sc-warn { .sc-label { color: $warning;  } .sc-value { color: $warning;  } }
@@ -43,20 +43,20 @@
   font-size: 12px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   cursor: pointer;
   transition: $transition;
 
-  &:hover { background: $panel2; color: $text; }
+  &:hover { background: var(--panel2); color: var(--text); }
 
-  &.filter-active-all      { background: $panel2;                    color: $text;     border-color: $border;   }
-  &.filter-active-critical { background: rgba(239,68,68,0.15);       color: $critical; border-color: $critical; }
-  &.filter-active-warning  { background: rgba(245,158,11,0.15);      color: $warning;  border-color: $warning;  }
-  &.filter-active-ongoing  { background: rgba(239,68,68,0.15);       color: $critical; border-color: $critical; }
-  &.filter-active-ack      { background: rgba(245,158,11,0.15);      color: $warning;  border-color: $warning;  }
-  &.filter-active-resolved { background: rgba(34,197,94,0.15);       color: $success;  border-color: $success;  }
+  &.filter-active-all      { background: var(--panel2);                color: var(--text); border-color: var(--border); }
+  &.filter-active-critical { background: rgba(239,68,68,0.15);         color: $critical;   border-color: $critical;    }
+  &.filter-active-warning  { background: rgba(245,158,11,0.15);        color: $warning;    border-color: $warning;     }
+  &.filter-active-ongoing  { background: rgba(239,68,68,0.15);         color: $critical;   border-color: $critical;    }
+  &.filter-active-ack      { background: rgba(245,158,11,0.15);        color: $warning;    border-color: $warning;     }
+  &.filter-active-resolved { background: rgba(34,197,94,0.15);         color: $success;    border-color: $success;     }
 }
 
 /* LISTE */
@@ -73,11 +73,11 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: $card-radius;
-  border: 1px solid $border;
-  background: $panel;
+  border: 1px solid var(--border);
+  background: var(--panel);
   transition: background 0.15s;
 
-  &:hover { background: $panel2; }
+  &:hover { background: var(--panel2); }
 }
 
 .alert-icon {
@@ -92,8 +92,8 @@
 }
 
 .alert-body  { display: flex; flex-direction: column; gap: 2px; }
-.alert-title { font-size: 13px; font-weight: 500; color: $text; }
-.alert-meta  { display: flex; gap: 6px; font-size: 11px; color: $muted; }
+.alert-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.alert-meta  { display: flex; gap: 6px; font-size: 11px; color: var(--muted); }
 
 .status-badge {
   font-size: 11px; font-weight: 500;
@@ -109,14 +109,14 @@
   font-size: 11px;
   padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
   transition: $transition;
 
-  &:hover { background: $panel2; color: $text; }
+  &:hover { background: var(--panel2); color: var(--text); }
 }
 
 .action-placeholder { width: 80px; }
@@ -124,7 +124,7 @@
 .alert-empty {
   text-align: center;
   padding: 40px;
-  color: $muted;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -140,7 +140,7 @@
   font-size: 13px;
   margin-bottom: 16px;
 
-  strong { color: $text; }
+  strong { color: var(--text); }
 }
 
 .clear-filter {

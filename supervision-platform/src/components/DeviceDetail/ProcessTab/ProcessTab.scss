@@ -13,21 +13,21 @@
 }
 
 .proc-kpi-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-.proc-kpi-label { font-size: 11px; color: $muted; text-transform: uppercase; letter-spacing: 0.05em; }
-.proc-kpi-value { font-size: 20px; font-weight: 500; color: $text;
+.proc-kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.proc-kpi-value { font-size: 20px; font-weight: 500; color: var(--text);
   &.crit { color: $critical; }
   &.warn { color: $warning;  }
   &.good { color: $success;  }
 }
-.proc-kpi-sub { font-size: 11px; color: $muted; }
+.proc-kpi-sub { font-size: 11px; color: var(--muted); }
 
 .proc-two-col {
   display: grid;
@@ -36,8 +36,8 @@
 }
 
 .proc-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 16px;
   display: flex;
@@ -46,17 +46,17 @@
 }
 .proc-card-title {
   font-size: 11px; font-weight: 500;
-  color: $muted;
+  color: var(--muted);
   text-transform: uppercase; letter-spacing: 0.05em;
 }
 .proc-card-desc {
-  font-size: 12px; color: $muted; line-height: 1.6;
+  font-size: 12px; color: var(--muted); line-height: 1.6;
 }
 
 .hbar-chart { display: flex; flex-direction: column; gap: 10px; }
 .hbar-item  { display: flex; flex-direction: column; gap: 4px; }
 .hbar-top   { display: flex; justify-content: space-between; font-size: 12px; }
-.hbar-name  { color: $text; font-family: monospace; font-weight: 500; }
+.hbar-name  { color: var(--text); font-family: monospace; font-weight: 500; }
 .hbar-val   {
   font-weight: 500;
   &.crit { color: $critical; }
@@ -75,15 +75,15 @@
   display: flex; align-items: center; gap: 10px;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   transition: background 0.15s;
-  &:hover { background: $panel2; }
+  &:hover { background: var(--panel2); }
 }
 .service-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
   &.dot-active   { background: $success;  }
   &.dot-inactive { background: $critical; }
 }
-.service-name { flex: 1; font-size: 13px; font-weight: 500; color: $text; font-family: monospace; }
+.service-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); font-family: monospace; }
 .service-badge {
   font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
   &.badge-active   { background: rgba(34,197,94,0.15);  color: $success;  }
@@ -92,7 +92,7 @@
 
 .proc-insight {
   padding: 10px 12px;
-  font-size: 12px; color: $text; line-height: 1.6;
+  font-size: 12px; color: var(--text); line-height: 1.6;
   border-left: 3px solid transparent;
   &.crit { border-left-color: $critical; background: rgba(239,68,68,0.05);  }
   &.warn { border-left-color: $warning;  background: rgba(245,158,11,0.05); }
@@ -102,9 +102,66 @@
 .proc-empty {
   text-align: center;
   padding: 60px;
-  color: $muted;
+  color: var(--muted);
   font-size: 14px;
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
+}
+
+// ─── À AJOUTER à la fin de ProcessTab.scss ───
+
+// Tableau scrollable horizontalement sur petits écrans
+.proc-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 8px 10px;
+    color: var(--text);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+
+    &.crit { color: $critical; font-weight: 500; }
+    &.warn { color: $warning;  font-weight: 500; }
+    &.good { color: $success;  }
+  }
+
+  tbody tr {
+    transition: background 0.12s;
+    &:hover { background: var(--panel2); }
+  }
+}
+
+.proc-table-pid  { font-family: monospace; color: var(--muted); font-size: 11px; }
+.proc-table-mono { font-family: monospace; font-size: 11px; color: var(--muted); }
+
+// Chemin complet de la commande sous le nom du processus
+.proc-command {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

@@ -44,7 +44,9 @@ function DeviceRow({ device }) {
     const fetchMetrics = async () => {
       try {
         const result = await getDeviceMetricsService(device.id);
-        setMetrics(result.data);
+        // Défensif : ancien backend → result direct { cpu, ram, ... }
+        //            nouveau backend → result.data   { cpu, ram, ... }
+        setMetrics(result.data ?? result);
       } catch (err) {
         console.error("Erreur métriques :", err.message);
       } finally {
@@ -94,7 +96,8 @@ export default function DeviceTable() {
     const fetchDevices = async () => {
       try {
         const result = await getDevicesService();
-        setDevices(result.data);
+        // Défensif : result direct ou wrappé
+        setDevices(result.data ?? result);
       } catch (err) {
         console.error("Erreur DeviceTable :", err.message);
       } finally {

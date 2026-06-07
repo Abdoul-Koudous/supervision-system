@@ -1,16 +1,16 @@
 @use "../../styles/variables.scss" as *;
 
 .stat-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 18px;
-  border-left: 4px solid $border;
+  border-left: 4px solid var(--border);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
-    background: $panel2;
+    background: var(--panel2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
 
@@ -33,7 +33,7 @@
 
 .stat-card__title {
   font-size: 13px;
-  color: $muted;
+  color: var(--muted);
   margin-bottom: 10px;
   font-weight: 400;
 }
@@ -41,7 +41,7 @@
 .stat-card__value {
   font-size: 22px;
   font-weight: 700;
-  color: $text;
+  color: var(--text);
 }
 
 @keyframes pulse {

@@ -1,8 +1,8 @@
 @use "../../styles/variables.scss" as *;
 
 .device-table-wrap {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 16px;
   margin-bottom: 24px;
@@ -14,8 +14,8 @@
   align-items: center;
   margin-bottom: 12px;
 }
-.dt-title { font-size: 14px; font-weight: 600; color: $text; }
-.dt-count { font-size: 12px; color: $muted; }
+.dt-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.dt-count { font-size: 12px; color: var(--muted); }
 
 .device-table {
   width: 100%;
@@ -27,15 +27,15 @@
     text-align: left;
     font-size: 11px;
     font-weight: 500;
-    color: $muted;
+    color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 8px 12px;
-    border-bottom: 1px solid $border;
+    border-bottom: 1px solid var(--border);
   }
 
   tbody tr {
-    border-bottom: 1px solid $border;
+    border-bottom: 1px solid var(--border);
     transition: background 0.15s;
     &:last-child { border-bottom: none; }
     &:hover { background: rgba(255,255,255,0.03); }
@@ -54,10 +54,10 @@
   &.icon-switch { background: rgba(34,197,94,0.15);  color: #4ade80; }
   &.icon-pc     { background: rgba(167,139,250,0.15);color: #a78bfa; }
 }
-.name-text { font-weight: 500; color: $text; }
-.ip { font-size: 12px; color: $muted; font-family: monospace; }
+.name-text { font-weight: 500; color: var(--text); }
+.ip { font-size: 12px; color: var(--muted); font-family: monospace; }
 .type-badge {
-  font-size: 11px; color: $muted;
+  font-size: 11px; color: var(--muted);
   background: rgba(255,255,255,0.05);
   padding: 2px 8px; border-radius: 4px;
 }
@@ -81,5 +81,5 @@
   &.warn { background: $warning; }
   &.crit { background: $critical; }
 }
-.cpu-val { font-size: 12px; color: $muted; min-width: 32px; text-align: right; }
-.cpu-na  { font-size: 13px; color: $muted; }
+.cpu-val { font-size: 12px; color: var(--muted); min-width: 32px; text-align: right; }
+.cpu-na  { font-size: 13px; color: var(--muted); }

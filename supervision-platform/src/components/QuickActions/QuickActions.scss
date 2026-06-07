@@ -1,8 +1,8 @@
 @use "../../styles/variables.scss" as *;
 
 .quick-actions-wrap {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 16px;
   margin-bottom: 24px;
@@ -10,7 +10,7 @@
 }
 
 .qa-header { margin-bottom: 12px; }
-.qa-title { font-size: 14px; font-weight: 600; color: $text; }
+.qa-title { font-size: 14px; font-weight: 600; color: var(--text); }
 
 .qa-grid {
   display: grid;
@@ -23,7 +23,7 @@
   align-items: flex-start; gap: 10px;
   padding: 14px;
   background: transparent;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   cursor: pointer;
   transition: background 0.15s;
@@ -47,16 +47,16 @@
 }
 
 .qa-text { display: flex; flex-direction: column; gap: 2px; }
-.qa-label { font-size: 13px; font-weight: 500; color: $text; }
-.qa-desc  { font-size: 11px; color: $muted; }
+.qa-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.qa-desc  { font-size: 11px; color: var(--muted); }
 
 .qa-toast {
   position: absolute;
   bottom: -48px;
   right: 0;
-  background: $panel;
-  border: 1px solid $border;
-  color: $text;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
   font-size: 13px;
   padding: 10px 16px;
   border-radius: 8px;

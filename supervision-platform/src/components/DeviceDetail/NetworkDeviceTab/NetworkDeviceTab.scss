@@ -1,0 +1,484 @@
+@use "../../../styles/variables.scss" as *;
+
+// ─────────────────────────────────────────────
+// WRAPPER
+// ─────────────────────────────────────────────
+.nd-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nd-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: $card-radius;
+}
+
+.nd-empty-small {
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+// ─────────────────────────────────────────────
+// KPI GRID
+// ─────────────────────────────────────────────
+.nd-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.nd-kpi {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: $card-radius;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 3px solid transparent;
+  transition: $transition;
+
+  &--good { border-left-color: $success;  }
+  &--warn { border-left-color: $warning;  }
+  &--crit { border-left-color: $critical; }
+}
+
+.nd-kpi__icon {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.nd-kpi__label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nd-kpi__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.nd-kpi__sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+// ─────────────────────────────────────────────
+// SOUS-NAVIGATION
+// ─────────────────────────────────────────────
+.nd-subnav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nd-subnav-btn {
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: var(--panel2);
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--panel2);
+    border-color: rgba($blue, 0.4);
+    color: $blue;
+    font-weight: 500;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CARD
+// ─────────────────────────────────────────────
+.nd-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: $card-radius;
+  padding: 18px 20px;
+}
+
+.nd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+
+  svg { color: var(--muted); font-size: 15px; }
+}
+
+.nd-card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+// ─────────────────────────────────────────────
+// BADGES
+// ─────────────────────────────────────────────
+.nd-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+
+  &--up      { background: rgba($success,  0.15); color: $success;  }
+  &--down    { background: rgba($critical, 0.15); color: $critical; }
+  &--unknown { background: var(--panel2); color: var(--muted); }
+  &--info    { background: rgba($info,     0.15); color: $info;     }
+  &--warn    { background: rgba($warning,  0.15); color: $warning;  }
+}
+
+// ─────────────────────────────────────────────
+// TABLE COMMUNE
+// ─────────────────────────────────────────────
+.nd-table-wrap {
+  overflow-x: auto;
+}
+
+.nd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: var(--hover); }
+}
+
+.nd-table-row--down td {
+  opacity: 0.55;
+}
+
+.nd-table-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.nd-mono {
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 11px;
+}
+
+// Couleurs statut dans cellules
+.good { color: $success;  }
+.warn { color: $warning;  }
+.crit { color: $critical; }
+
+// ─────────────────────────────────────────────
+// BARRE D'UTILISATION (tableau interfaces)
+// ─────────────────────────────────────────────
+.nd-usage-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.nd-usage-bar {
+  flex: 1;
+  height: 5px;
+  background: var(--panel2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nd-usage-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+
+  &--good { background: $success;  }
+  &--warn { background: $warning;  }
+  &--crit { background: $critical; }
+}
+
+.nd-usage-pct {
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 32px;
+  text-align: right;
+}
+
+// ─────────────────────────────────────────────
+// GRILLE DE PORTS
+// ─────────────────────────────────────────────
+.nd-portgrid-wrap {
+  margin-top: 8px;
+}
+
+.nd-portgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.nd-port {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: $transition;
+
+  &:hover { transform: scale(1.1); z-index: 10; }
+
+  &--up    { background: rgba($success,  0.15); border-color: rgba($success,  0.4); }
+  &--down  { background: rgba($critical, 0.12); border-color: rgba($critical, 0.3); }
+  &--warn  { background: rgba($warning,  0.15); border-color: rgba($warning,  0.4); }
+  &--error { background: rgba($warning,  0.15); border-color: rgba($warning,  0.5); }
+  &--idle  { background: var(--panel2); }
+}
+
+.nd-port__num {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nd-port--up   .nd-port__num { color: $success;  }
+.nd-port--down .nd-port__num { color: $critical; }
+.nd-port--warn .nd-port__num { color: $warning;  }
+.nd-port--error .nd-port__num { color: $warning; }
+
+.nd-port__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 160px;
+  z-index: 100;
+  box-shadow: 0 8px 24px var(--shadow);
+  pointer-events: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  strong {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+}
+
+.nd-port__tooltip-err {
+  color: $warning !important;
+  font-weight: 500;
+}
+
+.nd-portgrid-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.nd-legend-dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+
+  &--up   { background: rgba($success,  0.4); border: 1px solid rgba($success,  0.6); }
+  &--down { background: rgba($critical, 0.4); border: 1px solid rgba($critical, 0.5); }
+  &--warn { background: rgba($warning,  0.4); border: 1px solid rgba($warning,  0.5); }
+  &--err  { background: rgba($warning,  0.3); border: 1px solid rgba($warning,  0.6); }
+  &--idle { background: var(--panel2);        border: 1px solid var(--border); }
+}
+
+// ─────────────────────────────────────────────
+// TABLE DE ROUTAGE — styles spécifiques
+// ─────────────────────────────────────────────
+.nd-route-gw {
+  color: $info;
+}
+
+.nd-metric {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+
+  &--zero { background: rgba($success, 0.15); color: $success;  }
+  &--low  { background: rgba($info,    0.15); color: $info;     }
+  &--high { background: var(--panel2);        color: var(--muted); }
+}
+
+// ─────────────────────────────────────────────
+// DIAGNOSTICS
+// ─────────────────────────────────────────────
+.nd-diag-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: rgba($success, 0.08);
+  border: 1px solid rgba($success, 0.2);
+  border-radius: $card-radius;
+  color: $success;
+  font-size: 13px;
+}
+
+.nd-diag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nd-diag-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: $card-radius;
+  border: 1px solid transparent;
+
+  &--critical {
+    background: rgba($critical, 0.07);
+    border-color: rgba($critical, 0.2);
+  }
+  &--warning {
+    background: rgba($warning, 0.07);
+    border-color: rgba($warning, 0.2);
+  }
+}
+
+.nd-diag-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nd-diag-item--critical .nd-diag-icon { color: $critical; }
+.nd-diag-item--warning  .nd-diag-icon { color: $warning;  }
+
+.nd-diag-body {
+  flex: 1;
+}
+
+.nd-diag-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.nd-diag-detail {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.nd-diag-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nd-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--panel2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nd-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+
+  &--crit { background: $critical; }
+  &--warn { background: $warning;  }
+}
+
+// ─────────────────────────────────────────────
+// INFO BOX
+// ─────────────────────────────────────────────
+.nd-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba($info, 0.07);
+  border: 1px solid rgba($info, 0.2);
+  border-radius: $card-radius;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+
+  svg { flex-shrink: 0; color: $info; margin-top: 1px; }
+
+  code {
+    background: var(--panel2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    color: $info;
+  }
+}

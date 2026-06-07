@@ -66,7 +66,7 @@ function MetricBar({ label, value, offline, loading }) {
 }
 
 function DeviceCard({ device, navigate, notify }) {
-  const isOffline            = device.status === "offline";
+  const isOffline = device.status === "offline";
   const { icon, cls }        = iconMap[device.type] || iconMap["Serveur"];
   const { metrics, loading } = useDeviceMetrics(isOffline ? null : device.id);
   const hasCritical          = metrics.cpu >= 80 || metrics.ram >= 80 || metrics.disk >= 80;
@@ -80,9 +80,12 @@ function DeviceCard({ device, navigate, notify }) {
           <div className="d-name">{device.name}</div>
           <div className="d-ip">{device.ip}</div>
         </div>
-        <span className={`d-badge ${isOffline ? "badge-offline" : "badge-online"}`}>
-          {isOffline ? "Offline" : "Online"}
-        </span>
+        <span className={`d-badge ${
+  isOffline ? "badge-offline" :
+  device.status === "unknown" ? "badge-unknown" : "badge-online"
+}`}>
+  {isOffline ? "Offline" : device.status === "unknown" ? "Inconnu" : "Online"}
+</span>
       </div>
 
       <div className="card-metrics">

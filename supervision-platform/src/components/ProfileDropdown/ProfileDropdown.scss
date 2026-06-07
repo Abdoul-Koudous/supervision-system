@@ -7,7 +7,7 @@
   background: transparent; border: none; cursor: pointer;
   padding: 4px 6px; border-radius: 10px;
   transition: $transition;
-  &:hover { background: $hover; }
+  &:hover { background: var(--hover); }
 }
 
 .avatar {
@@ -24,11 +24,11 @@
 }
 
 .avatar-info { text-align: left; }
-.avatar-name  { font-size: 12px; font-weight: 500; color: $text; }
-.avatar-email { font-size: 11px; color: $muted; }
+.avatar-name  { font-size: 12px; font-weight: 500; color: var(--text); }
+.avatar-email { font-size: 11px; color: var(--muted); }
 
 .chevron {
-  font-size: 14px; color: $muted;
+  font-size: 14px; color: var(--muted);
   transition: transform 0.2s ease;
   &.chevron-open { transform: rotate(180deg); }
 }
@@ -38,8 +38,8 @@
   position: absolute;
   top: calc(100% + 10px); right: 0;
   width: 248px;
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0,0,0,0.4);
@@ -55,10 +55,10 @@
 .dd-header {
   display: flex; align-items: center; gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
 }
-.dd-name  { font-size: 13px; font-weight: 600; color: $text; }
-.dd-email { font-size: 11px; color: $muted; margin-top: 1px; }
+.dd-name  { font-size: 13px; font-weight: 600; color: var(--text); }
+.dd-email { font-size: 11px; color: var(--muted); margin-top: 1px; }
 .dd-role  {
   display: inline-block;
   font-size: 10px; font-weight: 500;
@@ -68,17 +68,17 @@
 }
 
 .dd-section { padding: 6px; }
-.dd-sep { height: 1px; background: $border; }
+.dd-sep { height: 1px; background: var(--border); }
 
 .dd-item {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 10px; border-radius: 8px;
-  font-size: 13px; color: $muted;
+  font-size: 13px; color: var(--muted);
   cursor: pointer; transition: $transition;
   border: none; background: transparent;
   width: 100%; text-align: left;
 
-  &:hover { background: $hover; color: $text; }
+  &:hover { background: var(--hover); color: var(--text); }
   &.dd-danger {
     color: $critical;
     &:hover { background: rgba(239,68,68,0.1); color: $critical; }

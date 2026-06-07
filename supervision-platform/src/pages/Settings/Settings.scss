@@ -3,7 +3,7 @@
 .settings-tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
 }
 
@@ -11,26 +11,26 @@
   font-size: 13px;
   padding: 10px 16px;
   border: none; background: transparent;
-  color: $muted; cursor: pointer;
+  color: var(--muted); cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   transition: $transition;
   white-space: nowrap;
-  &:hover { color: $text; }
-  &.stab-active { color: $text; border-bottom-color: $blue; font-weight: 500; }
+  &:hover { color: var(--text); }
+  &.stab-active { color: var(--text); border-bottom-color: $blue; font-weight: 500; }
 }
 
 .settings-content { display: flex; flex-direction: column; gap: 16px; }
 
 .settings-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 20px;
 }
 
-.sc-title { font-size: 14px; font-weight: 600; color: $text; margin-bottom: 4px; }
-.sc-sub   { font-size: 12px; color: $muted; margin-bottom: 20px; }
+.sc-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.sc-sub   { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
 
 .settings-two-col {
   display: grid;
@@ -39,18 +39,18 @@
 }
 
 .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
-.form-label { font-size: 12px; color: $muted; font-weight: 500; }
+.form-label { font-size: 12px; color: var(--muted); font-weight: 500; }
 .form-input {
-  background: $panel2; border: 1px solid $border;
+  background: var(--panel2); border: 1px solid var(--border);
   border-radius: 8px; padding: 9px 12px;
-  font-size: 13px; color: $text; outline: none; width: 100%;
+  font-size: 13px; color: var(--text); outline: none; width: 100%;
   transition: $transition;
   &:focus { border-color: $blue; }
 }
 .form-select {
-  background: $panel2; border: 1px solid $border;
+  background: var(--panel2); border: 1px solid var(--border);
   border-radius: 8px; padding: 9px 12px;
-  font-size: 13px; color: $text; outline: none; width: 100%;
+  font-size: 13px; color: var(--text); outline: none; width: 100%;
   cursor: pointer;
   &:focus { border-color: $blue; }
 }
@@ -60,7 +60,7 @@
   display: grid;
   grid-template-columns: 1fr 90px 90px 110px;
   gap: 12px; padding: 6px 0;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 4px;
 }
 .th-head {
@@ -77,14 +77,14 @@
   grid-template-columns: 1fr 90px 90px 110px;
   gap: 12px; align-items: center;
   padding: 10px 0;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
   &:last-child { border-bottom: none; }
 }
-.th-label { font-size: 13px; color: $text; font-weight: 500; }
+.th-label { font-size: 13px; color: var(--text); font-weight: 500; }
 .th-input {
-  background: $panel2; border: 1px solid $border;
+  background: var(--panel2); border: 1px solid var(--border);
   border-radius: 6px; padding: 7px 10px;
-  font-size: 13px; color: $text;
+  font-size: 13px; color: var(--text);
   text-align: center; width: 100%; outline: none;
   transition: $transition;
   &:focus { border-color: $blue; }
@@ -94,19 +94,19 @@
 .pref-list { display: flex; flex-direction: column; }
 .pref-row {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 0; border-bottom: 1px solid $border;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
   &:last-child { border-bottom: none; }
 }
 .pref-info { display: flex; flex-direction: column; gap: 2px; }
-.pref-label { font-size: 13px; color: $text; }
-.pref-sub   { font-size: 11px; color: $muted; }
+.pref-label { font-size: 13px; color: var(--text); }
+.pref-sub   { font-size: 11px; color: var(--muted); }
 
 .toggle {
   width: 38px; height: 21px; border-radius: 999px;
   position: relative; cursor: pointer; flex-shrink: 0;
   transition: background 0.2s ease;
   &.toggle-on  { background: $blue; }
-  &.toggle-off { background: rgba(255,255,255,0.12); }
+  &.toggle-off { background: var(--toggle-off); }  /* ← corrigé */
 }
 .toggle-dot {
   width: 15px; height: 15px; border-radius: 50%; background: #fff;
@@ -124,16 +124,16 @@
 }
 .btn-outline {
   padding: 9px 20px; border-radius: 8px;
-  border: 1px solid $border; background: transparent;
-  color: $muted; font-size: 13px; cursor: pointer;
-  transition: $transition; &:hover { background: $panel2; color: $text; }
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: 13px; cursor: pointer;
+  transition: $transition; &:hover { background: var(--panel2); color: var(--text); }
 }
 
 /* TOAST */
 .settings-toast {
   position: fixed; bottom: 24px; right: 24px;
-  background: $panel2; border: 1px solid $border;
-  color: $text; font-size: 13px;
+  background: var(--panel2); border: 1px solid var(--border);
+  color: var(--text); font-size: 13px;
   padding: 10px 16px; border-radius: 8px;
   z-index: 100; animation: fadeIn 0.2s ease;
 }

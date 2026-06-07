@@ -7,7 +7,7 @@
   align-items: center;
   margin-bottom: 20px;
 }
-.reports-title { font-size: 16px; font-weight: 600; color: $text; }
+.reports-title { font-size: 16px; font-weight: 600; color: var(--text); }
 
 .gen-btn {
   display: flex;
@@ -25,7 +25,7 @@
 
   &:hover:not(:disabled) { opacity: 0.9; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
-  &.gen-loading { background: $panel2; color: $muted; border: 1px solid $border; }
+  &.gen-loading { background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
 }
 
 /* RÉSUMÉ */
@@ -39,21 +39,21 @@
 .rs-card {
   padding: 14px 16px;
   border-radius: $card-radius;
-  border: 1px solid $border;
-  background: $panel;
+  border: 1px solid var(--border);
+  background: var(--panel);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.rs-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: $muted; }
-.rs-value { font-size: 24px; font-weight: 600; color: $text; }
-.rs-sub   { font-size: 11px; color: $muted; }
+.rs-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.rs-value { font-size: 24px; font-weight: 600; color: var(--text); }
+.rs-sub   { font-size: 11px; color: var(--muted); }
 
 /* SECTION TITLE */
 .reports-section-title {
   font-size: 13px;
   font-weight: 500;
-  color: $muted;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 10px;
@@ -69,10 +69,10 @@
   gap: 14px;
   padding: 14px 16px;
   border-radius: $card-radius;
-  border: 1px solid $border;
-  background: $panel;
+  border: 1px solid var(--border);
+  background: var(--panel);
   transition: background 0.15s;
-  &:hover { background: $panel2; }
+  &:hover { background: var(--panel2); }
   &.is-generating { border-color: $warning; background: rgba(245,158,11,0.05); }
 }
 
@@ -86,22 +86,22 @@
 }
 
 .r-body  { display: flex; flex-direction: column; gap: 3px; }
-.r-title { font-size: 13px; font-weight: 500; color: $text; }
-.r-meta  { display: flex; gap: 6px; font-size: 11px; color: $muted; }
-.r-size  { font-size: 11px; color: $muted; white-space: nowrap; align-self: center; }
+.r-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.r-meta  { display: flex; gap: 6px; font-size: 11px; color: var(--muted); }
+.r-size  { font-size: 11px; color: var(--muted); white-space: nowrap; align-self: center; }
 
 .r-actions { display: flex; gap: 6px; }
 .r-btn {
   display: flex; align-items: center; gap: 4px;
   font-size: 11px; padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
   transition: $transition;
-  &:hover { background: $panel2; color: $text; }
+  &:hover { background: var(--panel2); color: var(--text); }
   &.r-primary {
     background: rgba(59,130,246,0.15);
     color: #60a5fa;
@@ -132,9 +132,9 @@
 .reports-toast {
   position: fixed;
   bottom: 24px; right: 24px;
-  background: $panel2;
-  border: 1px solid $border;
-  color: $text;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
   font-size: 13px;
   padding: 10px 16px;
   border-radius: 8px;

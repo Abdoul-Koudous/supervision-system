@@ -4,8 +4,8 @@ import {
   FiUser, FiBell, FiSettings, FiMoon,
   FiList, FiShield, FiLogOut, FiChevronDown,
 } from "react-icons/fi";
-import { alertsData } from "../../data/alertsData";
 import { logoutService } from "../../api/services/authService";
+import { getAlertsService } from "../../api/services/alertsService";
 import useToast from "../../hooks/useToast";
 import Toast from "../../components/Toast/Toast";
 import "./ProfileDropdown.scss";
@@ -26,25 +26,35 @@ function Avatar({ src, name, size = 34 }) {
 }
 
 export default function ProfileDropdown() {
-  const [open, setOpen] = useState(false);
-  const ref             = useRef(null);
-  const navigate        = useNavigate();
-  const { toast, showToast } = useToast();
+  const [open, setOpen]           = useState(false);
+  const [activeAlerts, setActiveAlerts] = useState(0);
+  const ref                       = useRef(null);
+  const navigate                  = useNavigate();
+  const { toast, showToast }      = useToast();
 
-  // Récupérer l'utilisateur depuis localStorage
   const user = (() => {
     const stored = localStorage.getItem("netctrl_user");
     return stored ? JSON.parse(stored) : {
-      name:      "Utilisateur",
-      email:     "",
-      role:      "Administrateur",
-      avatar:    null,
+      name:   "Utilisateur",
+      email:  "",
+      role:   "Administrateur",
+      avatar: null,
     };
   })();
 
-  const firstName    = user.name?.split(" ")[0] || "Utilisateur";
-  const activeAlerts = alertsData.filter(a => a.status !== "resolved").length;
+  const firstName = user.name?.split(" ")[0] || "Utilisateur";
 
+  // ── Charger le nombre d'alertes actives depuis l'API ────────────
+  useEffect(() => {
+    getAlertsService()
+      .then(({ data }) => {
+        const count = data.filter(a => a.status !== "resolved").length;
+        setActiveAlerts(count);
+      })
+      .catch(() => setActiveAlerts(0));
+  }, []);
+
+  // ── Fermer au clic extérieur ─────────────────────────────────────
   useEffect(() => {
     const handler = (e) => {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false);

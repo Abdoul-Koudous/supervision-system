@@ -6,7 +6,7 @@
   align-items: center;
   margin-bottom: 20px;
 }
-.remote-title { font-size: 16px; font-weight: 600; color: $text; }
+.remote-title { font-size: 16px; font-weight: 600; color: var(--text); }
 
 .remote-layout {
   display: grid;
@@ -17,8 +17,8 @@
 
 /* PANNEAU GAUCHE */
 .remote-panel {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 16px;
 }
@@ -26,7 +26,7 @@
 .rp-section-title {
   font-size: 11px;
   font-weight: 500;
-  color: $muted;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 10px;
@@ -40,11 +40,11 @@
   gap: 10px;
   padding: 10px;
   border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   cursor: pointer;
   transition: $transition;
 
-  &:hover:not(.is-offline) { background: $panel2; }
+  &:hover:not(.is-offline) { background: var(--panel2); }
   &.is-selected { border-color: $blue; background: rgba(59,130,246,0.08); }
   &.is-offline  { opacity: 0.4; cursor: not-allowed; }
 }
@@ -61,8 +61,8 @@
 }
 
 .di-info  { flex: 1; }
-.di-name  { font-size: 12px; font-weight: 500; color: $text; }
-.di-ip    { font-size: 10px; color: $muted; font-family: monospace; }
+.di-name  { font-size: 12px; font-weight: 500; color: var(--text); }
+.di-ip    { font-size: 10px; color: var(--muted); font-family: monospace; }
 
 .di-dot   { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .dot-on   { background: $success; }
@@ -78,9 +78,9 @@
 .mode-btn {
   padding: 10px 8px;
   border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   font-size: 12px;
   cursor: pointer;
   display: flex;
@@ -89,7 +89,7 @@
   gap: 6px;
   transition: $transition;
 
-  &:hover    { background: $panel2; color: $text; }
+  &:hover    { background: var(--panel2); color: var(--text); }
   &.mode-active { border-color: $blue; background: rgba(59,130,246,0.08); color: #60a5fa; }
 }
 
@@ -149,8 +149,8 @@
 
 /* RDP */
 .rdp-screen {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   min-height: 400px;
   display: flex;
@@ -160,6 +160,6 @@
   gap: 10px;
 }
 
-.rdp-icon  { font-size: 48px; color: $muted; }
-.rdp-title { font-size: 14px; font-weight: 500; color: $text; }
-.rdp-sub   { font-size: 12px; color: $muted; }
+.rdp-icon  { font-size: 48px; color: var(--muted); }
+.rdp-title { font-size: 14px; font-weight: 500; color: var(--text); }
+.rdp-sub   { font-size: 12px; color: var(--muted); }

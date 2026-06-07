@@ -1,5 +1,7 @@
 const zabbix = require("../config/zabbixSimulator");
 const db     = require("../config/db");
+const { spawn } = require("child_process");
+const path      = require("path");
 
 // Convertit la priorité Zabbix en niveau lisible
 function getLevel(priority) {
@@ -38,19 +40,35 @@ exports.getAlerts = async (req, res) => {
       );
 
       // Si pas encore en base → on l'insère avec statut "ongoing"
-      if (rows.length === 0) {
-        await db.query(
-          "INSERT INTO incidents (device_name, zabbix_trigger_id, type, niveau, message, status) VALUES (?, ?, ?, ?, ?, ?)",
-          [
-            t.hosts?.[0]?.name || "—",
-            t.triggerid,
-            t.description,
-            getLevel(t.priority),
-            t.description,
-            "ongoing",
-          ]
-        );
-      }
+     if (rows.length === 0) {
+  const deviceName = t.hosts?.[0]?.name || "—";
+  const level      = getLevel(t.priority);
+  const niveauNum  = level === "critical" ? 2 : 1;
+
+  // INSERT IGNORE évite les doublons si deux requêtes arrivent simultanément
+  // affectedRows === 1 uniquement si c'est réellement une nouvelle insertion
+  const [result] = await db.query(
+    `INSERT IGNORE INTO incidents
+       (device_name, zabbix_trigger_id, type, niveau, message, status)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [deviceName, t.triggerid, t.description, level, t.description, "ongoing"]
+  );
+
+  // On n'envoie la notif QUE si on a vraiment inséré (pas un doublon ignoré)
+  if (result.affectedRows === 1) {
+    const notifierPath = path.join(__dirname, "../../notifier.py");
+    const proc = spawn("python", [
+      notifierPath,
+      String(niveauNum),
+      deviceName,
+      t.description,
+      `Priorité ${t.priority}`,
+    ]);
+
+    proc.stdout.on("data", d => console.log(`[notifier] ${d.toString().trim()}`));
+    proc.stderr.on("data", d => console.error(`[notifier] ❌ ${d.toString().trim()}`));
+  }
+}
 
       const status = rows[0]?.status || "ongoing";
 

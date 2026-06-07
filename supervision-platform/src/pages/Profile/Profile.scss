@@ -2,8 +2,8 @@
 
 /* HERO */
 .profile-hero {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 24px;
   display: flex;
@@ -38,14 +38,14 @@
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 11px; cursor: pointer;
-  border: 2px solid $panel;
+  border: 2px solid var(--panel);
   transition: $transition;
   &:hover { background: #2563eb; }
 }
 
 .hero-info { flex: 1; }
-.hero-name  { font-size: 20px; font-weight: 700; color: $text; margin-bottom: 4px; }
-.hero-email { font-size: 13px; color: $muted; margin-bottom: 8px; }
+.hero-name  { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.hero-email { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .hero-role  {
   font-size: 11px; font-weight: 500;
   padding: 3px 10px; border-radius: 999px;
@@ -55,8 +55,8 @@
 
 .hero-stats { display: flex; gap: 24px; margin-left: auto; }
 .hero-stat  { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.hs-value   { font-size: 22px; font-weight: 600; color: $text; }
-.hs-label   { font-size: 11px; color: $muted; }
+.hs-value   { font-size: 22px; font-weight: 600; color: var(--text); }
+.hs-label   { font-size: 11px; color: var(--muted); }
 .hs-crit    { color: $critical; }
 .hs-good    { color: $success;  }
 
@@ -69,8 +69,8 @@
 }
 
 .profile-card {
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
   padding: 20px;
   display: flex;
@@ -78,8 +78,8 @@
   gap: 0;
 }
 
-.pc-title { font-size: 14px; font-weight: 600; color: $text; margin-bottom: 4px; }
-.pc-sub   { font-size: 12px; color: $muted; margin-bottom: 16px; }
+.pc-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.pc-sub   { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 
 /* FORM */
 .form-row {
@@ -91,13 +91,13 @@
   display: flex; flex-direction: column; gap: 5px;
   margin-bottom: 14px;
 }
-.form-label { font-size: 12px; color: $muted; }
+.form-label { font-size: 12px; color: var(--muted); }
 .form-input {
-  background: $panel2;
-  border: 1px solid $border;
+  background: var(--panel2);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 9px 12px;
-  font-size: 13px; color: $text;
+  font-size: 13px; color: var(--text);
   outline: none; width: 100%;
   transition: $transition;
   &:focus { border-color: $blue; }
@@ -110,8 +110,8 @@
   position: absolute; right: 10px; top: 50%;
   transform: translateY(-50%);
   background: transparent; border: none;
-  color: $muted; cursor: pointer; font-size: 15px;
-  &:hover { color: $text; }
+  color: var(--muted); cursor: pointer; font-size: 15px;
+  &:hover { color: var(--text); }
 }
 
 .btn-row { display: flex; gap: 8px; margin-top: 4px; }
@@ -124,10 +124,10 @@
 }
 .btn-outline {
   padding: 9px 20px; border-radius: 8px;
-  border: 1px solid $border; background: transparent;
-  color: $muted; font-size: 13px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: 13px; cursor: pointer;
   transition: $transition;
-  &:hover { background: $panel2; color: $text; }
+  &:hover { background: var(--panel2); color: var(--text); }
 }
 
 /* ACTIVITÉ */
@@ -135,9 +135,9 @@
 .activity-row {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 12px; border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   transition: $transition;
-  &:hover { background: $panel2; }
+  &:hover { background: var(--panel2); }
 }
 .act-icon {
   width: 30px; height: 30px; border-radius: 7px;
@@ -150,20 +150,20 @@
   &.act-icon--amber  { background: rgba(245,158,11,0.15); color: $warning;  }
 }
 .act-info  { display: flex; flex-direction: column; gap: 2px; }
-.act-title { font-size: 12px; font-weight: 500; color: $text; }
-.act-time  { font-size: 11px; color: $muted; }
+.act-title { font-size: 12px; font-weight: 500; color: var(--text); }
+.act-time  { font-size: 11px; color: var(--muted); }
 
 /* PRÉFÉRENCES */
 .pref-list { display: flex; flex-direction: column; }
 .pref-row {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
   &:last-child { border-bottom: none; }
 }
 .pref-info { display: flex; flex-direction: column; gap: 2px; }
-.pref-label { font-size: 13px; color: $text; }
-.pref-sub   { font-size: 11px; color: $muted; }
+.pref-label { font-size: 13px; color: var(--text); }
+.pref-sub   { font-size: 11px; color: var(--muted); }
 
 .toggle {
   width: 38px; height: 21px;
@@ -172,7 +172,7 @@
   transition: background 0.2s ease;
   flex-shrink: 0;
   &.toggle-on  { background: $blue; }
-  &.toggle-off { background: rgba(255,255,255,0.12); }
+  &.toggle-off { background: var(--toggle-off); }  /* ← corrigé */
 }
 .toggle-dot {
   width: 15px; height: 15px;
@@ -192,7 +192,7 @@
   margin-bottom: 20px;
 }
 .dz-title { font-size: 13px; font-weight: 600; color: $critical; margin-bottom: 4px; }
-.dz-sub   { font-size: 12px; color: $muted; margin-bottom: 14px; }
+.dz-sub   { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 .dz-btns  { display: flex; gap: 10px; }
 .btn-danger {
   padding: 9px 20px; border-radius: 8px;
@@ -207,9 +207,9 @@
 .profile-toast {
   position: fixed;
   bottom: 24px; right: 24px;
-  background: $panel2;
-  border: 1px solid $border;
-  color: $text;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
   font-size: 13px;
   padding: 10px 16px;
   border-radius: 8px;
@@ -219,4 +219,27 @@
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ACTIVITÉ — hauteur fixe + scroll */
+#activity {
+  max-height: 420px;
+
+  .activity-list {
+    overflow-y: auto;
+    flex: 1;
+
+    /* Scrollbar discrète */
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+      &:hover { background: var(--muted); }
+    }
+  }
 }

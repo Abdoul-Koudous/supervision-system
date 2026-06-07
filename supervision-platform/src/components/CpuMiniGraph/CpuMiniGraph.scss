@@ -7,8 +7,8 @@
   align-items: flex-end;
   padding: 10px;
 
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: $card-radius;
 
   overflow: hidden;

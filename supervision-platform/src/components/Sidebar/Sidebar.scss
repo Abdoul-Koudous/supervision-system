@@ -3,8 +3,8 @@
 .sidebar {
   width: 250px;
   height: 100vh;
-  background: $panel;
-  border-right: 1px solid $border;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -28,21 +28,21 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: $card-radius;
-      color: $muted;
+      color: var(--muted);
       cursor: pointer;
       text-decoration: none;
       transition: $transition;
       border-left: 3px solid transparent;
 
       &:hover {
-        background: $panel2;
-        color: $text;
+        background: var(--panel2);
+        color: var(--text);
         transform: translateX(2px);
       }
 
       &.active {
-        background: $panel2;
-        color: $text;
+        background: var(--panel2);
+        color: var(--text);
         border-left: 3px solid $blue;
       }
     }
@@ -67,6 +67,6 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid $border;
+  border-top: 1px solid var(--border);
   margin-top: auto;
 }

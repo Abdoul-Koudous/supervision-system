@@ -1,39 +1,99 @@
-const zabbix = require("../config/zabbix");
+const zabbix = require("../config/zabbixConnector");
 
-function initSocketService(io) {
+let io = null;
+let metricsInterval = null;
+
+// ─────────────────────────────────────────────
+// INIT — appelé depuis server.js
+// ─────────────────────────────────────────────
+function initSocketService(socketIo) {
+  io = socketIo;
+
   io.on("connection", (socket) => {
-    console.log(`✅ Client connecté : ${socket.id}`);
+    console.log(`🔌 Client connecté : ${socket.id}`);
 
-    // Envoyer les métriques toutes les 5 secondes
-    const interval = setInterval(async () => {
-      try {
-        const hosts = await zabbix.call("host.get", {
-          output: ["hostid", "name", "status"],
-          selectInterfaces: ["ip"],
-        });
+    socket.on("subscribe:device", (hostid) => {
+      console.log(`📡 Subscription device : ${hostid}`);
+      socket.join(`device:${hostid}`);
+    });
 
-        if (hosts) {
-          socket.emit("devices_update", hosts);
-        }
-
-        // Métriques globales simulées en attendant Zabbix
-        socket.emit("metrics_update", {
-          cpu:     Math.random() * 100,
-          ram:     Math.random() * 100,
-          disk:    Math.random() * 100,
-          network: Math.random() * 200,
-        });
-
-      } catch (err) {
-        console.error("Socket erreur :", err.message);
-      }
-    }, 5000);
+    socket.on("unsubscribe:device", (hostid) => {
+      socket.leave(`device:${hostid}`);
+    });
 
     socket.on("disconnect", () => {
-      clearInterval(interval);
       console.log(`❌ Client déconnecté : ${socket.id}`);
     });
   });
+
+  startMetricsBroadcast();
 }
 
-module.exports = { initSocketService };
+// ─────────────────────────────────────────────
+// BROADCAST — envoie les métriques toutes les 10s
+// ─────────────────────────────────────────────
+function startMetricsBroadcast() {
+  if (metricsInterval) clearInterval(metricsInterval);
+
+  metricsInterval = setInterval(async () => {
+    try {
+      // 1. Récupère tous les hosts
+      const devices = await zabbix.getAllDevices();
+
+      // 2. Pour chaque device, récupère les métriques UN PAR UN
+      const updates = [];
+      for (const device of devices) {
+        try {
+          const metrics = await zabbix.getDeviceMetrics(device.hostid);
+          updates.push({ ...device, metrics });
+        } catch (err) {
+          updates.push({ 
+            ...device, 
+            metrics: { cpu: 0, ram: 0, disk: 0, network: 0 } 
+          });
+        }
+      }
+
+      // 3. Envoie à tous les clients connectés
+      io.emit("metrics:update", {
+        timestamp: new Date().toISOString(),
+        devices: updates,
+      });
+
+      // 4. Envoie aussi par device individuel
+      updates.forEach((device) => {
+        io.to(`device:${device.hostid}`).emit("device:metrics", {
+          hostid: device.hostid,
+          metrics: device.metrics,
+          timestamp: new Date().toISOString(),
+        });
+      });
+
+    } catch (err) {
+      if (err.code === "ETIMEDOUT" || err.code === "ECONNREFUSED") {
+        console.error("⚠️ Zabbix inaccessible — retry dans 30s");
+      } else {
+        console.error("❌ Broadcast erreur :", err.message);
+      }
+    }
+  }, 10000);
+
+  console.log("📡 WebSocket broadcast démarré (interval: 10s)");
+}
+
+// ─────────────────────────────────────────────
+// ALERTES — broadcast des alertes Zabbix
+// ─────────────────────────────────────────────
+async function broadcastAlerts() {
+  try {
+    const alerts = await zabbix.getAlerts();
+    io.emit("alerts:update", {
+      timestamp: new Date().toISOString(),
+      alerts,
+    });
+  } catch (err) {
+    console.error("❌ Alerts broadcast erreur :", err.message);
+  }
+}
+
+module.exports = { initSocketService, broadcastAlerts };

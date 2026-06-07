@@ -16,4 +16,4 @@
 
 .ob-content { display: flex; flex-direction: column; gap: 2px; }
 .ob-title   { font-size: 13px; font-weight: 600; color: $critical; }
-.ob-sub     { font-size: 12px; color: $muted; }
+.ob-sub     { font-size: 12px; color: var(--muted); }

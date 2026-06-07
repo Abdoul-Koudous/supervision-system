@@ -3,7 +3,7 @@
 .dd-notfound {
   text-align: center;
   padding: 60px;
-  color: $muted;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -20,14 +20,14 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: $muted;
+  color: var(--muted);
   background: transparent;
   border: none;
   cursor: pointer;
   width: fit-content;
   padding: 4px 0;
   transition: $transition;
-  &:hover { color: $text; }
+  &:hover { color: var(--text); }
 }
 
 .dd-identity {
@@ -49,14 +49,14 @@
 .dd-name {
   font-size: 20px;
   font-weight: 700;
-  color: $text;
+  color: var(--text);
   margin-bottom: 4px;
 }
 .dd-meta {
   display: flex;
   gap: 8px;
   font-size: 12px;
-  color: $muted;
+  color: var(--muted);
 }
 .dd-lastseen { color: $success; }
 
@@ -88,19 +88,19 @@
   font-size: 12px;
   padding: 7px 14px;
   border-radius: 8px;
-  border: 1px solid $border;
+  border: 1px solid var(--border);
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   cursor: pointer;
   transition: $transition;
-  &:hover { background: $panel2; color: $text; }
+  &:hover { background: var(--panel2); color: var(--text); }
 }
 
 /* ONGLETS */
 .dd-tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
 }
 
@@ -109,14 +109,14 @@
   padding: 10px 16px;
   border: none;
   background: transparent;
-  color: $muted;
+  color: var(--muted);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   transition: $transition;
-  &:hover { color: $text; }
+  &:hover { color: var(--text); }
   &.dd-tab-active {
-    color: $text;
+    color: var(--text);
     border-bottom-color: $blue;
     font-weight: 500;
   }
@@ -125,7 +125,7 @@
 .dd-wip {
   text-align: center;
   padding: 60px;
-  color: $muted;
+  color: var(--muted);
   font-size: 14px;
 }
 .dd-offline-banner {
@@ -136,4 +136,131 @@
   font-size: 13px;
   color: $critical;
   margin-bottom: 20px;
+}
+
+/* DROPDOWN ACTIONS */
+.dd-dropdown {
+  position: relative;
+}
+
+.dd-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: $card-radius;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  z-index: 200;
+  animation: ddFade 0.15s ease;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: $transition;
+
+    &:hover { background: var(--panel2); color: var(--text); }
+
+    &.text-warning { color: $warning;
+      &:hover { background: rgba(245,158,11,0.1); color: $warning; }
+    }
+    &.text-danger { color: $critical;
+      &:hover { background: rgba(239,68,68,0.1); color: $critical; }
+    }
+
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    svg { font-size: 15px; flex-shrink: 0; }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+  }
+}
+
+@keyframes ddFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* NOTIFICATION */
+.dd-notification {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  padding: 12px 18px;
+  border-radius: $card-radius;
+  font-size: 13px; font-weight: 500;
+  z-index: 999;
+  animation: ddFade 0.2s ease;
+  border: 1px solid var(--border);
+
+  &--success {
+    background: rgba(34,197,94,0.15);
+    border-color: rgba(34,197,94,0.3);
+    color: $success;
+  }
+  &--error {
+    background: rgba(239,68,68,0.15);
+    border-color: rgba(239,68,68,0.3);
+    color: $critical;
+  }
+}
+
+/* LOADING */
+.dd-loading {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 400px; gap: 16px;
+  color: var(--muted); font-size: 14px;
+}
+
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: $blue;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ERREUR */
+.dd-error {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 400px; gap: 12px;
+  color: var(--muted); text-align: center;
+
+  h2 { color: var(--text); font-size: 18px; }
+  p  { font-size: 14px; max-width: 400px; }
+}
+
+.dd-error-actions {
+  display: flex; gap: 10px; margin-top: 8px;
+}
+
+/* BTN SPINNING */
+.dd-btn--spinning svg {
+  animation: spin 0.8s linear infinite;
+}
+
+/* BTN ICON */
+.dd-btn--icon {
+  width: 34px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
 }

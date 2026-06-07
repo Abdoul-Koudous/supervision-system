@@ -1,7 +1,9 @@
+import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import {
-  FiGrid, FiBell, FiServer, FiFileText, FiTerminal, FiSettings, FiUser
+  FiGrid, FiBell, FiServer, FiFileText, FiTerminal, FiSettings, FiUser, 
 } from "react-icons/fi";
+import { getSettingsService } from "../../api/services/settingsService";
 import "./Sidebar.scss";
 
 const links = [
@@ -10,6 +12,7 @@ const links = [
   { to: "/devices", label: "Équipements",      icon: <FiServer />   },
   { to: "/reports", label: "Rapports",         icon: <FiFileText /> },
   { to: "/remote",  label: "Télégestion",      icon: <FiTerminal /> },
+  { to: "/logs",  label: "logs",      icon: <FiFileText  /> },
 ];
 
 const bottomLinks = [
@@ -18,9 +21,19 @@ const bottomLinks = [
 ];
 
 export default function Sidebar() {
+  const [platformName, setPlatformName] = useState("NET-CTRL");
+
+  useEffect(() => {
+    getSettingsService()
+      .then(({ data }) => {
+        if (data.platform_name) setPlatformName(data.platform_name);
+      })
+      .catch(() => {}); // garde "NET-CTRL" par défaut
+  }, []);
+
   return (
     <aside className="sidebar">
-      <div className="logo">NET-CTRL</div>
+      <div className="logo">{platformName}</div>
 
       <nav className="nav-main">
         {links.map(link => (
